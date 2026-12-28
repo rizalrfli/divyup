@@ -11,7 +11,7 @@ enum Role: string
     public function label(): string
     {
         return match ($this) {
-            self::Admin => 'Pimpinan',
+            self::Admin => 'Admin',
             self::Tim => 'Tim Operasional',
             self::Klien => 'Klien',
         };

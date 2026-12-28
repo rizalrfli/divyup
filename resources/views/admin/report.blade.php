@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Rekap Bulanan')
-@section('heading', 'Rekap bulanan')
+@section('title', 'Rekap Progress Bulanan')
+@section('heading', 'Rekap Progress Bulanan')
 @section('subheading', 'Daftar proyek yang tenggatnya jatuh pada bulan terpilih.')
 
 @section('nav')

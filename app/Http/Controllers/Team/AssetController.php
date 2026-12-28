@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Team;
 
+use App\Enums\LogAction;
 use App\Enums\Stage;
 use App\Enums\TaskStatus;
+use App\Models\ActivityLog;
 use App\Models\Asset;
 use App\Models\Project;
 use App\Notifications\AssetUploaded;
@@ -43,6 +45,8 @@ class AssetController
                 'type' => $file->getMimeType() ?? 'application/octet-stream',
                 'size_bytes' => $file->getSize(),
             ]);
+
+            ActivityLog::record(LogAction::AssetUploaded, $request->user(), $asset->name, $project);
 
             if ($project->client) {
                 $project->client->notify(AssetUploaded::from($asset));
@@ -88,6 +92,8 @@ class AssetController
             if ($revisionTask && $revisionTask->status === TaskStatus::Proses) {
                 $revisionTask->update(['status' => TaskStatus::Selesai, 'completed_at' => now()]);
             }
+
+            ActivityLog::record(LogAction::AssetResubmitted, $request->user(), $asset->name, $project);
 
             $project->client->notify(AssetUploaded::from($asset));
 

@@ -7,7 +7,7 @@
 <p class="rail-label">Proyek</p>
 <a class="rail-link" href="{{ route('portal.dashboard') }}"
    @if (request()->routeIs('portal.dashboard')) aria-current="page" @endif>
-    Proyek Saya
+    Verifikasi Proyek
     @if ($menunggu > 0)
         <span class="rail-badge">{{ $menunggu }}</span>
     @endif

@@ -54,7 +54,7 @@ Semua akun memakai password `password`.
 
 | Peran | Email |
 |---|---|
-| Pimpinan (admin) | `melany@divyup.test` |
+| Admin (pimpinan) | `melany@divyup.test` |
 | Tim operasional | `dedy@divyup.test`, `luthfi@divyup.test`, `nimas@divyup.test`, `jamiatul@divyup.test` |
 | Klien | `kafe@divyup.test`, `brandx@divyup.test` |
 
@@ -87,7 +87,21 @@ Dasbor admin menampilkan empat grafik, semuanya dihitung dari database:
 1. Admin membuat proyek dan menugaskan anggota tim. Sistem otomatis membuat lima tahap: Briefing, Pengerjaan Desain, Menunggu Review, Revisi, Siap Publikasi.
 2. Tim memperbarui status tahap dan mengunggah aset kreatif (PNG, JPG, PDF, MP4, maksimal 4 MB).
 3. Klien membuka portal, melihat timeline dan galeri, lalu menyetujui aset atau meminta revisi dengan catatan wajib.
-4. Setiap perubahan tahap tercatat di log aktivitas dan mengirim notifikasi di dalam aplikasi.
+4. Setiap perubahan tahap mengirim notifikasi di dalam aplikasi.
+5. Kegiatan di semua bidang tercatat di log aktivitas.
+
+## Menu dan use case
+
+| Use case | Aktor | Halaman |
+|---|---|---|
+| Setup Proyek | Admin | `/admin/projects` |
+| Setup Pengguna | Admin | `/admin/pengguna` |
+| Setup Tugas | Tim Operasional | `/tim` |
+| Rekap Progress Bulanan | Admin | `/admin/laporan` |
+| Log Aktivitas | Admin, Tim Operasional | `/admin/log`, `/tim/log` |
+| Verifikasi Proyek | Klien | `/portal` |
+
+Admin melihat semua log. Tim hanya melihat log proyek yang ditugaskan kepadanya dan login miliknya sendiri. Jenis kegiatan dan bidangnya didefinisikan di `app/Enums/LogAction.php`.
 
 ## Pengujian
 

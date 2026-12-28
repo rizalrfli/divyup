@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\LogAction;
+use App\Models\ActivityLog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -35,6 +37,8 @@ class AuthController
         $request->session()->regenerate();
 
         $user = Auth::user();
+        ActivityLog::record(LogAction::Login, $user, 'Masuk sebagai '.$user->role->label());
+
         $home = $this->redirectFor($user);
         $intended = $request->session()->pull('url.intended');
         $path = $intended ? (parse_url($intended, PHP_URL_PATH) ?? '') : '';
@@ -47,6 +51,8 @@ class AuthController
 
     public function destroy(Request $request): RedirectResponse
     {
+        ActivityLog::record(LogAction::Logout, $request->user(), 'Keluar dari sistem');
+
         Auth::logout();
 
         $request->session()->invalidate();

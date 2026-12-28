@@ -39,7 +39,7 @@
 
                         <div class="asset-card-body">
                             <p class="asset-name">{{ $asset->name }}</p>
-                            <p class="asset-meta">{{ $asset->sizeLabel() }} · {{ $asset->created_at->format('d M Y H:i') }}</p>
+                            <p class="asset-meta">{{ $asset->sizeLabel() }} · {{ $asset->created_at->timezone(config('app.display_timezone'))->format('d M Y H:i') }}</p>
 
                             <span class="tag {{ $asset->status === \App\Enums\AssetStatus::Revisi ? 'tag-warn' : '' }}">
                                 {{ $asset->status->label() }}

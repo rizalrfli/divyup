@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\LogAction;
 use App\Enums\Role;
 use App\Enums\Stage;
 use App\Enums\TaskStatus;
+use App\Models\ActivityLog;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
@@ -17,6 +19,14 @@ use Illuminate\View\View;
 
 class ProjectController
 {
+    private const FIELD_LABELS = [
+        'name' => 'nama proyek',
+        'client_id' => 'klien',
+        'team_id' => 'penanggung jawab',
+        'start_date' => 'tanggal mulai',
+        'due_date' => 'tanggal target',
+    ];
+
     public function index(): View
     {
         $projects = Project::with('client', 'team', 'tasks')
@@ -42,7 +52,7 @@ class ProjectController
     {
         $data = $this->validateProject($request);
 
-        DB::transaction(function () use ($data) {
+        DB::transaction(function () use ($data, $request) {
             $project = Project::create($data);
 
             foreach (Stage::cases() as $stage) {
@@ -52,6 +62,8 @@ class ProjectController
                     'status' => TaskStatus::Belum->value,
                 ]);
             }
+
+            ActivityLog::record(LogAction::ProjectCreated, $request->user(), 'Proyek dibuat dengan 5 tahapan', $project);
         });
 
         return redirect('/admin/projects')->with('status', 'Proyek baru dibuat dengan 5 tahapan.');
@@ -81,7 +93,17 @@ class ProjectController
     {
         Gate::authorize('update', $project);
 
-        $project->update($this->validateProject($request));
+        $data = $this->validateProject($request);
+
+        DB::transaction(function () use ($data, $project, $request) {
+            $project->fill($data);
+            $changed = array_values(array_intersect_key(self::FIELD_LABELS, $project->getDirty()));
+            $project->save();
+
+            if ($changed !== []) {
+                ActivityLog::record(LogAction::ProjectUpdated, $request->user(), 'Yang diubah: '.implode(', ', $changed), $project);
+            }
+        });
 
         return redirect('/admin/projects/'.$project->id)->with('status', 'Proyek diperbarui.');
     }

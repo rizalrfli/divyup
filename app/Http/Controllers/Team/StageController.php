@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Team;
 
+use App\Enums\LogAction;
 use App\Enums\Stage;
 use App\Enums\TaskStatus;
 use App\Models\ActivityLog;
@@ -38,12 +39,12 @@ class StageController
                 'completed_at' => $status === TaskStatus::Selesai ? now() : null,
             ]);
 
-            ActivityLog::create([
-                'project_id' => $project->id,
-                'actor_id' => $request->user()->id,
-                'action' => 'stage.updated',
-                'detail' => Stage::from($stage)->label().' menjadi '.$status->label(),
-            ]);
+            ActivityLog::record(
+                LogAction::StageUpdated,
+                $request->user(),
+                Stage::from($stage)->label().' menjadi '.$status->label(),
+                $project,
+            );
 
             $project->client->notify(StageChanged::from($project, $task));
 

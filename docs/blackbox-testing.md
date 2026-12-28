@@ -7,7 +7,7 @@ Perintah: `php artisan test`
 ## Hasil suite
 
 ```
-68 test, 166 assertion, seluruhnya lulus.
+96 test, 247 assertion, seluruhnya lulus (28 Desember 2026).
 ```
 
 ## Skenario utama (Tabel 4.1)
@@ -47,6 +47,20 @@ Perintah: `php artisan test`
 | Aset dengan berkas fisik hilang di server | Unduhan 404 dengan pesan "Berkas tidak ditemukan di server" |
 | Proyek tanpa aset | Portal menampilkan "Belum ada aset" |
 | Belum ada proyek sama sekali | Dasbor dan portal menampilkan keadaan kosong, grafik menyebut belum ada data |
+
+## Log aktivitas per bidang
+
+Diuji otomatis di `tests/Feature/ActivityLogTest.php`.
+
+| Bidang | Kegiatan yang tercatat | Status |
+|---|---|---|
+| Login dan Logout | Login berhasil, logout | Berhasil |
+| Setup Proyek | Proyek dibuat, proyek diubah beserta nama kolomnya | Berhasil |
+| Setup Pengguna | Akun dibuat, diaktifkan, dinonaktifkan | Berhasil |
+| Setup Tugas | Perubahan tahap, aset diunggah, aset revisi diajukan ulang | Berhasil |
+| Rekap Progress Bulanan | Rekap diunduh | Berhasil |
+| Verifikasi Proyek | Aset disetujui, revisi diminta beserta catatannya | Berhasil |
+| Hak akses log | Tim tidak melihat log proyek lain, klien ditolak (403) | Berhasil |
 
 ## Catatan pengujian manual
 

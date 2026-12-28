@@ -23,7 +23,7 @@
                         <div class="notif-body">
                             <p class="notif-title">{{ $data['title'] ?? 'Pembaruan' }}</p>
                             <p class="notif-text">{{ $data['body'] ?? '' }}</p>
-                            <p class="notif-meta">{{ $notification->created_at->format('d M Y H:i') }}</p>
+                            <p class="notif-meta">{{ $notification->created_at->timezone(config('app.display_timezone'))->format('d M Y H:i') }}</p>
                         </div>
 
                         <div class="notif-actions">

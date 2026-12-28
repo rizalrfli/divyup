@@ -146,7 +146,7 @@ class DatabaseSeeder extends Seeder
 
         ActivityLog::create([
             'project_id' => $project->id,
-            'actor_id' => $team->id,
+            'actor_id' => User::where('role', Role::Admin->value)->value('id'),
             'action' => 'project.created',
             'detail' => 'Proyek dibuat dengan 5 tahapan',
         ]);

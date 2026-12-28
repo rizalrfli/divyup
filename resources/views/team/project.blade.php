@@ -86,7 +86,7 @@
                         <div class="asset-main">
                             <p class="asset-name">{{ $asset->name }}</p>
                             <p class="asset-meta">
-                                {{ $asset->sizeLabel() }} · diunggah {{ $asset->created_at->format('d M Y H:i') }}
+                                {{ $asset->sizeLabel() }} · diunggah {{ $asset->created_at->timezone(config('app.display_timezone'))->format('d M Y H:i') }}
                             </p>
                             @if ($asset->revision_note)
                                 <p class="asset-note">Catatan klien: {{ $asset->revision_note }}</p>

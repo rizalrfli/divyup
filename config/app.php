@@ -67,6 +67,9 @@ return [
 
     'timezone' => 'UTC',
 
+    // Data tetap disimpan dalam UTC; zona ini hanya untuk tampilan.
+    'display_timezone' => 'Asia/Jakarta',
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration

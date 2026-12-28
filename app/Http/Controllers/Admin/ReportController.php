@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\LogAction;
+use App\Models\ActivityLog;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -23,6 +25,8 @@ class ReportController
     {
         $bulan = $request->query('bulan', now()->format('Y-m'));
         $projects = $this->projectsFor($bulan);
+
+        ActivityLog::record(LogAction::ReportDownloaded, $request->user(), 'Rekap bulan '.$bulan.', '.$projects->count().' proyek');
 
         return response()->streamDownload(function () use ($projects) {
             $out = fopen('php://output', 'w');

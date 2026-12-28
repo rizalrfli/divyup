@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Pengguna')
-@section('heading', 'Pengguna')
+@section('title', 'Setup Pengguna')
+@section('heading', 'Setup Pengguna')
 @section('subheading', 'Akun tim operasional dan klien. Akun tidak dihapus, hanya dinonaktifkan.')
 
 @section('nav')

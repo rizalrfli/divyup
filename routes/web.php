@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\AssetDownloadController;
 use App\Http\Controllers\AuthController;
@@ -50,7 +51,7 @@ Route::middleware(['auth', 'active', 'role:admin'])->prefix('admin')->name('admi
 
     Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('report');
     Route::get('/laporan/unduh', [Admin\ReportController::class, 'download'])->name('report.download');
-    Route::get('/log', [Admin\ActivityLogController::class, 'index'])->name('log');
+    Route::get('/log', [ActivityLogController::class, 'index'])->name('log');
 });
 
 Route::middleware(['auth', 'active', 'role:tim'])->prefix('tim')->name('tim.')->group(function () {
@@ -62,6 +63,7 @@ Route::middleware(['auth', 'active', 'role:tim'])->prefix('tim')->name('tim.')->
         ->name('projects.assets.store');
     Route::post('/assets/{asset}/resubmit', [Team\AssetController::class, 'resubmit'])
         ->name('assets.resubmit');
+    Route::get('/log', [ActivityLogController::class, 'index'])->name('log');
 });
 
 Route::middleware(['auth', 'active', 'role:klien'])->prefix('portal')->name('portal.')->group(function () {

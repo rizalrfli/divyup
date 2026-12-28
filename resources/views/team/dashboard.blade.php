@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Tugas Saya')
-@section('heading', 'Tugas Saya')
+@section('title', 'Setup Tugas')
+@section('heading', 'Setup Tugas')
 @section('subheading', 'Proyek yang ditugaskan kepada Anda, urut tenggat.')
 
 @section('nav')

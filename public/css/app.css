@@ -13,7 +13,7 @@
     --orange-ink: #A33F0C;
     --ink: #16233A;
     --ink-muted: #56637A;
-    --ink-faint: #8A93A5;
+    --ink-faint: #667085;
     --canvas: #F6F6F3;
     --surface: #FFFFFF;
     --line: #E6E7E1;
@@ -825,7 +825,12 @@ a { color: var(--teal-dark); }
 /* ---------- Filter bar ---------- */
 
 .filter-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
-.filter-row .field { max-width: 200px; }
+.filter-row .field { max-width: 240px; }
+
+.pager { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+.cell-detail { overflow-wrap: anywhere; }
+.cell-sub { display: block; font-size: 12px; font-weight: 400; color: var(--ink-muted); }
 
 /* ---------- Grafik ---------- */
 
@@ -1149,6 +1154,12 @@ a { color: var(--teal-dark); }
         border-radius: var(--radius);
     }
     .rail-badge { min-width: 18px; }
+
+    .rail-link,
+    .pager .btn,
+    .filter-row .btn,
+    .filter-row .field input,
+    .filter-row .field select { min-height: 44px; }
 
     .topbar { padding: 8px 14px; min-height: 52px; }
     .topbar-role { display: none; }

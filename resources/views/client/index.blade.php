@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Portal Klien')
-@section('heading', 'Proyek Saya')
-@section('subheading', 'Progres layanan digital marketing Anda.')
+@section('title', 'Verifikasi Proyek')
+@section('heading', 'Verifikasi Proyek')
+@section('subheading', 'Pantau progres layanan, lalu setujui aset atau minta revisi.')
 
 @section('nav')
     @include('partials.nav-klien')

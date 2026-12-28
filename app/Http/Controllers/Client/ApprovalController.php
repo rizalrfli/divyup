@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Client;
 
 use App\Enums\AssetStatus;
+use App\Enums\LogAction;
 use App\Enums\Stage;
 use App\Enums\TaskStatus;
+use App\Models\ActivityLog;
 use App\Models\Asset;
 use App\Models\ApprovalLog;
 use App\Notifications\AssetApproved;
@@ -64,6 +66,13 @@ class ApprovalController
                 'decision' => $decision,
                 'note' => $note,
             ]);
+
+            ActivityLog::record(
+                $decision === 'approved' ? LogAction::AssetApproved : LogAction::RevisionRequested,
+                $request->user(),
+                $note === null ? $locked->name : $locked->name.': '.$note,
+                $project,
+            );
 
             if ($decision === 'approved') {
                 $this->closeReviewStage($project);
